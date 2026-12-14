@@ -10,6 +10,9 @@
     "e2e": "ng e2e"
   },
   "private": true,
+  "overrides": {
+    "tar": "^8.0.0"
+  },
   "dependencies": {
     "@angular/animations": "~7.2.0",
     "@angular/common": "~7.2.0",

@@ -1,12 +1,12 @@
 import { HttpClient, HttpEventType } from '@angular/common/http';
-import { throwError } from 'rxjs/internal/observable/throwError';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { interval } from 'rxjs';
-import * as $ from 'jquery';
 
 
 @Component({
   selector: 'app-uploader',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Default,
   templateUrl: './uploader.component.html',
   styleUrls: ['./uploader.component.sass']
 })
@@ -23,7 +23,7 @@ export class UploaderComponent implements OnInit {
 
   btSend()
   {
-    $('input[name=file]').click()
+    document.querySelector<HTMLInputElement>('input[name=file]')?.click();
   }
   ngOnInit() {
     this.interv = interval(100).subscribe(e => {
@@ -44,7 +44,7 @@ export class UploaderComponent implements OnInit {
   }
 
   ngOnDestroy() {
-    clearInterval(this.interv);
+    this.interv?.unsubscribe();
   }
 
   sendFile() {
@@ -112,7 +112,7 @@ export class UploaderComponent implements OnInit {
           progress: 0,
           status: 0, // 0 do wysłania, 1 wysyłam start, 2 wysyłam, 3 koniec ok, 4 koniec nok
           filesize: 0,
-          rand: parseInt(Math.random()*10000000),
+          rand: Math.floor(Math.random()*10000000),
           file: val.srcElement.files[i],
           filename: val.srcElement.files[i].name
         });

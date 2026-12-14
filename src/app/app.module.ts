@@ -1,5 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { NgModule, provideZoneChangeDetection } from '@angular/core';
 
 import { AppComponent } from './app.component';
 import { UploaderComponent } from './uploader/uploader.component';
@@ -17,7 +17,7 @@ import { HttpClientModule } from '@angular/common/http';
     FormsModule
   ],
   providers: [
-
+    provideZoneChangeDetection()
   ],
   bootstrap: [AppComponent]
 })

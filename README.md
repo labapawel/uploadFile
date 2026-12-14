@@ -1,6 +1,12 @@
 # UploadFile
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 7.3.0.
+This project uses Angular 22.3.3 and Angular CLI/build tools 22.3.1 with TypeScript 6.0.
+
+## Requirements and installation
+
+Use Node.js 22.22.3+, 24.15+, or 26.x (validated with Node 24.18.0), and npm.
+Run `npm ci` to install the locked dependency tree. Internet Explorer is no longer supported.
+The framework packages must be upgraded together; do not override the router independently.
 
 ## Development server
 
@@ -12,15 +18,30 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+Run `npm run build` for a production build. Deploy the contents of `dist/uploadFile/browser/`.
+Use `npm run build -- --configuration development` for a development build.
 
 ## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Run `npm test` to execute the component tests with Vitest and jsdom through the Angular unit-test builder.
+The tests cover app creation, its title and uploader rendering, file picker activation, and polling cleanup.
 
 ## Running end-to-end tests
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+The legacy Protractor examples remain in `e2e/` for reference, but are not executable with this toolchain.
+Protractor, TSLint, Karma, node-sass, and the webpack-era Angular builder were retired during the security migration.
+The old `lint` and `e2e` commands were removed because their builders are unsupported.
+Unused Angular 4/5-era upload libraries and core-js were removed; the uploader uses Angular HttpClient directly.
+Bootstrap CSS remains on the compatible 4.x line; the file picker now uses the native DOM API.
+
+## Security verification
+
+Run `npm audit` and `npm ls @angular/router node-forge compression tar fsevents --all`.
+Check both router advisories GHSA-ff3f-86qr-9cv3 and GHSA-62vg-58rm-qff7 against the locked version.
+The modern build chain removes the old bundled fsevents/tar dependency rather than overriding its embedded copy.
+The requested `tar: ^8.1.8` override prevents future tar 7 resolution.
+Angular CLI 22 removes the pacote dependency, whose tar 7 stream API was incompatible with a tar 8 override.
+Legacy default change detection and zone-based updates are explicitly retained for the uploader.
 
 ## Further help
 

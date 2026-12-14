@@ -1,31 +1,24 @@
-import { TestBed, async } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { AppModule } from './app.module';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [
-        AppComponent
-      ],
-    }).compileComponents();
-  }));
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [AppModule] }).compileComponents();
+  });
 
   it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.debugElement.componentInstance;
-    expect(app).toBeTruthy();
+    expect(TestBed.createComponent(AppComponent).componentInstance).toBeTruthy();
   });
 
-  it(`should have as title 'uploadFile'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.debugElement.componentInstance;
-    expect(app.title).toEqual('uploadFile');
+  it('should have the uploadFile title', () => {
+    expect(TestBed.createComponent(AppComponent).componentInstance.title).toBe('uploadFile');
   });
 
-  it('should render title in a h1 tag', () => {
+  it('should render the uploader', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.debugElement.nativeElement;
-    expect(compiled.querySelector('h1').textContent).toContain('Welcome to uploadFile!');
+    expect(fixture.nativeElement.querySelector('app-uploader input[type=file]')).toBeTruthy();
+    fixture.destroy();
   });
 });
